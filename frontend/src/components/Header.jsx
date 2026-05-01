@@ -35,11 +35,11 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
-          <span className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-[hsl(var(--navy))] overflow-hidden">
+          <span className="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-white shadow-[0_2px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-200/70 overflow-hidden">
             <img
               src={profile.logoImage}
               alt={`${profile.name} logo`}
-              className="w-8 h-8 object-contain"
+              className="w-9 h-9 object-contain"
             />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
@@ -67,12 +67,6 @@ export default function Header() {
               {item.label}
             </NavLink>
           ))}
-          <Link
-            to="/resume"
-            className="ml-2 inline-flex items-center text-[13px] font-medium text-white bg-[hsl(var(--navy))] hover:bg-[hsl(var(--navy-deep))] transition-colors px-4 py-2 rounded-sm"
-          >
-            Get Resume
-          </Link>
         </nav>
 
         <button

@@ -8,8 +8,27 @@ export default function Home() {
     <div>
       {/* HERO */}
       <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center">
+        {/* Subtle blueprint grid */}
         <div className="absolute inset-0 bg-blueprint opacity-60 pointer-events-none" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white pointer-events-none" aria-hidden />
+
+        {/* UConn Husky — large decorative image on the right, partially off-screen */}
+        <div
+          className="absolute inset-y-0 right-0 pointer-events-none select-none hidden md:flex items-center justify-end"
+          aria-hidden
+        >
+          <img
+            src={profile.huskyLogo}
+            alt=""
+            className="h-auto w-[70vw] max-w-[900px] translate-x-[40%] opacity-30 object-contain"
+            draggable="false"
+          />
+        </div>
+
+        {/* Soft fade at the bottom so the blueprint dissolves into the page */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white pointer-events-none"
+          aria-hidden
+        />
 
         <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-3xl fade-up">

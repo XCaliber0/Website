@@ -10,11 +10,11 @@ export default function Footer() {
         {/* Identity */}
         <div className="md:col-span-5">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-white/10 ring-1 ring-white/15 overflow-hidden">
+            <span className="inline-flex items-center justify-center w-12 h-12 rounded-sm bg-white shadow-[0_4px_18px_rgba(255,255,255,0.10)] overflow-hidden">
               <img
                 src={profile.logoImage}
                 alt={`${profile.name} logo`}
-                className="w-8 h-8 object-contain"
+                className="w-10 h-10 object-contain"
               />
             </span>
             <div className="leading-tight">

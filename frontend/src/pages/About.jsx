@@ -14,59 +14,42 @@ export default function About() {
               — About
             </div>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[hsl(var(--navy))] leading-[1.05]">
-              An engineer's first job is to be honest about the problem.
+              Introduction.
             </h1>
           </div>
           <div className="lg:col-span-5">
             <p className="text-[15.5px] text-slate-600 leading-relaxed">
-              I'm {profile.name}, a {profile.title.toLowerCase()} based in {profile.location}.
-              I work across the boundary between mechanical design, controls, and manufacturing —
-              the messy seams where most hardware programs actually live or die.
+              I'm a second-year Mechanical Engineering undergraduate at the University of
+              Connecticut. I have strong interests in applied physics, materials science, and
+              aeronautics, which I've explored and practiced independently and through various
+              clubs and programs. Outside the classroom, I do martial arts, play board games,
+              mentor kids in STEM, and build with LEGOs. My goal is to pursue a career where I
+              can use my passion to build — creating innovative and impactful new
+              technologies and systems.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Bio + image */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-10 py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative">
-              <img
-                src={profile.workspaceImage}
-                alt="Engineer working on technical drawings"
-                className="w-full h-[520px] object-cover rounded-sm"
-              />
-              <div className="absolute -bottom-4 -right-4 hidden md:block bg-white border border-slate-200 px-4 py-3 rounded-sm shadow-sm">
-                <div className="text-[10px] uppercase tracking-[0.18em] text-slate-500 mono">Currently</div>
-                <div className="text-[13.5px] text-[hsl(var(--navy))] font-medium">Mech. Eng. II · Vector Robotics</div>
-              </div>
-            </div>
+      {/* Image + quick facts */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-6">
+            <img
+              src={profile.workspaceImage}
+              alt="Engineer working on technical drawings"
+              className="w-full h-[520px] object-cover rounded-sm"
+            />
           </div>
-
-          <div className="lg:col-span-7 order-1 lg:order-2">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-slate-500 mono mb-4">My approach</div>
-            <div className="space-y-5 text-[16px] leading-[1.75] text-slate-700">
-              <p>
-                I started building things on a workbench in my parents' garage — mostly badly, occasionally well.
-                That tactile habit has stuck with me. I still believe most engineering questions are answered
-                faster on a part you can hold than in a deck you can present.
-              </p>
-              <p>
-                Today I work on robotics and precision mechanical systems. My favorite problems are the ones that
-                live across disciplines: a bearing preload that becomes a controls problem, a sheet-metal tolerance
-                that becomes a thermal one, a tooling decision that becomes a yield story six months later.
-              </p>
-              <p>
-                Outside of work I run a small home machine shop, write the occasional teardown of consumer hardware,
-                and spend more time than I should reading old NASA technical reports.
-              </p>
+          <div className="lg:col-span-6">
+            <div className="text-[11px] uppercase tracking-[0.22em] text-slate-500 mono mb-4">
+              Quick facts
             </div>
-
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-8 border-t border-slate-200 pt-8">
-              <Fact label="Based in" value={profile.location} />
-              <Fact label="Focus" value="Robotics · Precision" />
-              <Fact label="Open to" value="Full-time · Consulting" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8 border-t border-slate-200 pt-8">
+              <Fact label="Based in" value="Hartford County, Connecticut" />
+              <Fact label="Focus" value="Aerospace & Manufacturing" />
+              <Fact label="Open to" value="Part-time & Internships" />
+              <Fact label="School" value="UConn · Class of 2028" />
             </div>
           </div>
         </div>
@@ -133,7 +116,7 @@ function Fact({ label, value }) {
   return (
     <div>
       <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 mono mb-1">{label}</div>
-      <div className="text-[14.5px] text-[hsl(var(--navy))] font-medium">{value}</div>
+      <div className="text-[15px] text-[hsl(var(--navy))] font-medium">{value}</div>
     </div>
   );
 }
