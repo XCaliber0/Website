@@ -8,7 +8,7 @@ export default function About() {
     <div>
       {/* Header band */}
       <section className="border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
             <div className="text-[11px] uppercase tracking-[0.22em] text-slate-500 mono mb-4">
               — About
@@ -18,6 +18,17 @@ export default function About() {
             </h1>
           </div>
           <div className="lg:col-span-5">
+            <div className="mb-8 relative">
+              <img
+                src={profile.headshot}
+                alt={`${profile.name} headshot`}
+                className="w-full max-w-[420px] aspect-[4/5] object-cover rounded-sm shadow-[0_12px_40px_rgba(15,36,63,0.12)]"
+              />
+              <div className="absolute -bottom-3 -right-3 hidden sm:block bg-white border border-slate-200 px-3.5 py-2.5 rounded-sm shadow-sm">
+                <div className="text-[10px] uppercase tracking-[0.18em] text-slate-500 mono">Hello, I'm</div>
+                <div className="text-[13.5px] text-[hsl(var(--navy))] font-medium">{profile.name}</div>
+              </div>
+            </div>
             <p className="text-[15.5px] text-slate-600 leading-relaxed">
               I'm a second-year Mechanical Engineering undergraduate at the University of
               Connecticut. I have strong interests in applied physics, materials science, and

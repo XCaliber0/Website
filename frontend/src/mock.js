@@ -6,6 +6,7 @@ export const profile = {
   logoImage:
     "https://customer-assets.emergentagent.com/job_tech-portfolio-hub-30/artifacts/vdrqlegp_Epsilon.webp",
   huskyLogo: "/uconn-husky.png",
+  headshot: "/akira-headshot.jpeg",
   title: "Mechanical Engineer",
   tagline: "Solve what matters, build what lasts.",
   school: "University of Connecticut",

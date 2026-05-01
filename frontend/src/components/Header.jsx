@@ -29,13 +29,13 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white/90 backdrop-blur transition-[border,box-shadow] duration-300 ${
-        scrolled ? "border-b border-slate-200 shadow-[0_1px_0_rgba(0,0,0,0.02)]" : "border-b border-transparent"
+      className={`sticky top-0 z-50 bg-[hsl(var(--navy))] transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_2px_16px_rgba(15,36,63,0.35)]" : ""
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
-          <span className="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-white shadow-[0_2px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-200/70 overflow-hidden">
+          <span className="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-white shadow-[0_2px_12px_rgba(0,0,0,0.18)] overflow-hidden">
             <img
               src={profile.logoImage}
               alt={`${profile.name} logo`}
@@ -43,8 +43,8 @@ export default function Header() {
             />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
-            <span className="text-[15px] font-semibold text-[hsl(var(--navy))]">{profile.name}</span>
-            <span className="text-[11px] uppercase tracking-[0.18em] text-slate-500 mono">
+            <span className="text-[15px] font-semibold text-white">{profile.name}</span>
+            <span className="text-[11px] uppercase tracking-[0.18em] text-white/60 mono">
               {profile.title}
             </span>
           </span>
@@ -57,10 +57,10 @@ export default function Header() {
               to={item.to}
               end={item.to === "/"}
               className={({ isActive }) =>
-                `nav-link text-[14px] tracking-wide ${
+                `nav-link-dark text-[14px] tracking-wide ${
                   isActive
-                    ? "text-[hsl(var(--navy))] font-medium active"
-                    : "text-slate-600 hover:text-[hsl(var(--navy))]"
+                    ? "text-white font-medium active"
+                    : "text-white/70 hover:text-white"
                 }`
               }
             >
@@ -71,7 +71,7 @@ export default function Header() {
 
         <button
           aria-label="Toggle menu"
-          className="md:hidden p-2 -mr-2 text-[hsl(var(--navy))]"
+          className="md:hidden p-2 -mr-2 text-white"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -79,7 +79,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-slate-200 bg-white">
+        <div className="md:hidden border-t border-white/10 bg-[hsl(var(--navy))]">
           <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
             {navItems.map((item) => (
               <NavLink
@@ -87,8 +87,8 @@ export default function Header() {
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) =>
-                  `px-2 py-3 text-[15px] border-b border-slate-100 last:border-0 ${
-                    isActive ? "text-[hsl(var(--navy))] font-medium" : "text-slate-700"
+                  `px-2 py-3 text-[15px] border-b border-white/10 last:border-0 ${
+                    isActive ? "text-white font-medium" : "text-white/80"
                   }`
                 }
               >

@@ -81,7 +81,7 @@ code, .mono {
     background-size: 24px 24px;
 }
 
-/* Custom underline animation for nav */
+/* Custom underline animation for nav (light backgrounds) */
 .nav-link {
     position: relative;
 }
@@ -99,6 +99,28 @@ code, .mono {
 }
 .nav-link:hover::after,
 .nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Underline animation for nav on dark/navy backgrounds */
+.nav-link-dark {
+    position: relative;
+}
+.nav-link-dark::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.9);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms ease;
+}
+.nav-link-dark:hover::after,
+.nav-link-dark.active::after {
     transform: scaleX(1);
     transform-origin: left;
 }
