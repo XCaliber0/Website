@@ -2,15 +2,20 @@
 // All content is placeholder and intended to be swapped with real data later.
 
 export const profile = {
-  name: "Alex Chen",
-  initials: "AC",
+  name: "Akira Gopal",
+  initials: "AG",
+  logoImage:
+    "https://customer-assets.emergentagent.com/job_tech-portfolio-hub-30/artifacts/vdrqlegp_Epsilon.webp",
   title: "Mechanical Engineer",
-  tagline: "Designing systems where precision meets purpose.",
-  location: "San Francisco, California",
-  email: "alex.chen@example.com",
+  tagline: "Solve what matters, build what lasts.",
+  school: "University of Connecticut",
+  college: "College of Engineering",
+  classYear: "Class of 2026",
+  location: "Storrs, Connecticut",
+  email: "akira.gopal@uconn.edu",
   phone: "+1 (555) 0142",
   summary:
-    "Mechanical engineer focused on the intersection of mechanical design, controls, and manufacturability. I build hardware that ships — from early concept sketches to validated, production-ready systems.",
+    "Mechanical engineer working at the intersection of innovation, design, and art — channeling curiosity into things that move, hold, and mean something. I care about the craft behind the calculation, and about building work that lasts beyond the brief.",
   socials: [
     { label: "LinkedIn", href: "#" },
     { label: "GitHub", href: "#" },

@@ -35,8 +35,12 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-[hsl(var(--navy))] text-white text-[13px] font-semibold tracking-wider mono">
-            {profile.initials}
+          <span className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-[hsl(var(--navy))] overflow-hidden">
+            <img
+              src={profile.logoImage}
+              alt={`${profile.name} logo`}
+              className="w-8 h-8 object-contain"
+            />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
             <span className="text-[15px] font-semibold text-[hsl(var(--navy))]">{profile.name}</span>

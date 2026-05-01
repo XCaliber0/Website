@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { projects } from "../mock";
+import { profile } from "../mock";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -122,7 +123,7 @@ export default function ProjectDetail() {
             </div>
           </div>
           <a
-            href="mailto:alex.chen@example.com"
+            href={`mailto:${profile.email}`}
             className="inline-flex items-center gap-2 bg-[hsl(var(--navy))] text-white text-[14px] font-medium px-4 py-2.5 rounded-sm hover:bg-[hsl(var(--navy-deep))] transition-colors"
           >
             Discuss this project <ArrowUpRight size={15} />

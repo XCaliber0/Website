@@ -1,67 +1,84 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Mail, MapPin, GraduationCap } from "lucide-react";
 import { profile } from "../mock";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-slate-200 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+    <footer className="mt-24 bg-[hsl(var(--navy))] text-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
+        {/* Identity */}
         <div className="md:col-span-5">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-[hsl(var(--navy))] text-white text-[13px] font-semibold tracking-wider mono">
-              {profile.initials}
+            <span className="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-white/10 ring-1 ring-white/15 overflow-hidden">
+              <img
+                src={profile.logoImage}
+                alt={`${profile.name} logo`}
+                className="w-8 h-8 object-contain"
+              />
             </span>
             <div className="leading-tight">
-              <div className="text-[15px] font-semibold text-[hsl(var(--navy))]">{profile.name}</div>
-              <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 mono">
+              <div className="text-[15px] font-semibold">{profile.name}</div>
+              <div className="text-[11px] uppercase tracking-[0.18em] text-white/60 mono">
                 {profile.title}
               </div>
             </div>
           </div>
-          <p className="mt-5 text-[14.5px] leading-relaxed text-slate-600 max-w-md">
+          <p className="mt-6 font-display italic text-xl text-white/90 max-w-md leading-snug">
             {profile.tagline}
           </p>
         </div>
 
+        {/* Navigate */}
         <div className="md:col-span-3">
-          <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 mono mb-4">
+          <div className="text-[11px] uppercase tracking-[0.22em] text-white/50 mono mb-4">
             Navigate
           </div>
-          <ul className="space-y-2 text-[14.5px]">
-            <li><Link className="text-slate-700 hover:text-[hsl(var(--navy))]" to="/">Home</Link></li>
-            <li><Link className="text-slate-700 hover:text-[hsl(var(--navy))]" to="/about">About</Link></li>
-            <li><Link className="text-slate-700 hover:text-[hsl(var(--navy))]" to="/projects">Projects</Link></li>
-            <li><Link className="text-slate-700 hover:text-[hsl(var(--navy))]" to="/resume">Resume</Link></li>
+          <ul className="space-y-2.5 text-[14.5px]">
+            <li><Link className="text-white/85 hover:text-white transition-colors" to="/">Home</Link></li>
+            <li><Link className="text-white/85 hover:text-white transition-colors" to="/about">About</Link></li>
+            <li><Link className="text-white/85 hover:text-white transition-colors" to="/projects">Projects</Link></li>
+            <li><Link className="text-white/85 hover:text-white transition-colors" to="/resume">Resume</Link></li>
           </ul>
         </div>
 
+        {/* Affiliation + Contact */}
         <div className="md:col-span-4">
-          <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 mono mb-4">
-            Contact
+          <div className="text-[11px] uppercase tracking-[0.22em] text-white/50 mono mb-4">
+            Affiliation
           </div>
-          <ul className="space-y-2 text-[14.5px] text-slate-700">
-            <li><a className="hover:text-[hsl(var(--navy))]" href={`mailto:${profile.email}`}>{profile.email}</a></li>
-            <li className="text-slate-500">{profile.location}</li>
-          </ul>
-          <div className="mt-5 flex gap-5">
-            {profile.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                className="text-[13px] text-slate-600 hover:text-[hsl(var(--navy))] underline-offset-4 hover:underline"
-              >
-                {s.label}
-              </a>
-            ))}
+          <div className="flex items-start gap-3">
+            <GraduationCap size={18} className="text-white/70 mt-0.5 flex-shrink-0" />
+            <div className="text-[14.5px] leading-relaxed">
+              <div className="font-medium text-white">{profile.school}</div>
+              <div className="text-white/75">{profile.college}</div>
+              <div className="text-white/60 mono text-[12px] mt-1 uppercase tracking-[0.14em]">
+                {profile.classYear}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 space-y-2 text-[14px] text-white/85">
+            <a
+              className="flex items-center gap-2.5 hover:text-white transition-colors"
+              href={`mailto:${profile.email}`}
+            >
+              <Mail size={15} className="text-white/70" /> {profile.email}
+            </a>
+            <div className="flex items-center gap-2.5 text-white/70">
+              <MapPin size={15} /> {profile.location}
+            </div>
           </div>
         </div>
       </div>
-      <div className="border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div className="text-[12px] text-slate-500 mono">
-            © {new Date().getFullYear()} {profile.name}. All rights reserved.
+
+      {/* Baseline bar */}
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="text-[12px] text-white/60 mono tracking-wide">
+            © {new Date().getFullYear()} {profile.name} · {profile.school} · {profile.college} · {profile.classYear}
           </div>
-          <div className="text-[12px] text-slate-400 mono">
+          <div className="text-[12px] text-white/50 mono italic">
             Built with care, calibrated to spec.
           </div>
         </div>
