@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv11', 'ss01';
+}
+
+code, .mono {
+    font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, monospace;
+}
+
+.font-display {
+    font-family: 'Fraunces', 'Inter', serif;
+    letter-spacing: -0.02em;
+}
+
+@layer base {
+  :root {
+        --background: 0 0% 100%;
+        --foreground: 215 50% 12%;
+        --card: 0 0% 100%;
+        --card-foreground: 215 50% 12%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 215 50% 12%;
+        --primary: 215 60% 17%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 14% 96%;
+        --secondary-foreground: 215 50% 12%;
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 46%;
+        --accent: 220 14% 96%;
+        --accent-foreground: 215 50% 12%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 215 60% 17%;
+        --radius: 0.375rem;
+
+        /* Brand */
+        --navy: 215 60% 17%;        /* #11243F-ish */
+        --navy-deep: 215 65% 12%;
+        --grey-soft: 220 14% 96%;
+        --grey-line: 220 13% 91%;
+        --grey-text: 220 9% 46%;
+    }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  ::selection {
+    background: hsl(var(--navy));
+    color: white;
+  }
+}
+
+/* Subtle blueprint grid background utility */
+.bg-blueprint {
+    background-image:
+        linear-gradient(hsl(220 13% 91% / 0.6) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(220 13% 91% / 0.6) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.bg-blueprint-fine {
+    background-image:
+        linear-gradient(hsl(220 13% 91% / 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(220 13% 91% / 0.5) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* Custom underline animation for nav */
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: hsl(var(--navy));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Project card hover */
+.project-card .project-image {
+    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.project-card:hover .project-image {
+    transform: scale(1.04);
+}
+.project-card .project-arrow {
+    transition: transform 300ms ease;
+}
+.project-card:hover .project-arrow {
+    transform: translateX(4px);
+}
+
+/* Smooth fade-up entrance */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+    animation: fadeUp 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fade-up-delay-1 { animation-delay: 100ms; }
+.fade-up-delay-2 { animation-delay: 200ms; }
+.fade-up-delay-3 { animation-delay: 300ms; }
+.fade-up-delay-4 { animation-delay: 400ms; }

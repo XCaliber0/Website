@@ -1,0 +1,5 @@
+/* Page-level container utilities — keep minimal; design lives in Tailwind + index.css */
+.App {
+  min-height: 100vh;
+  background: #ffffff;
+}
